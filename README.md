@@ -24,7 +24,7 @@ Track bank balances, savings funds, expenses, salary allocations, money lent, da
 
 ### Mobile — Responsive Workspace & Bottom Navigation (`390px`)
 <p align="center">
-  <img src="docs/screenshots/mobile-overview.png" alt="PocketTracker Mobile Overview" width="320" />
+  <img src="docs/screenshots/mobile-overview-v2.png" alt="PocketTracker Mobile Overview" width="320" />
 </p>
 
 ---
