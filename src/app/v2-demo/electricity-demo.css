@@ -1,0 +1,121 @@
+.electricity-demo { display:grid; gap:17px; min-width:0; }
+.elec-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.elec-stat { display:grid; gap:10px; padding:20px; }
+.elec-stat span,.elec-stat small { color:var(--muted); font-size:12px; }
+.elec-stat strong { font-size:clamp(19px,2vw,27px); letter-spacing:-.03em; }
+.elec-content { padding:23px; min-width:0; }
+.elec-title-row,.elec-property-detail,.elec-history-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+.elec-title-row h2,.elec-history-head h3,.elec-property-detail h3 { font-size:17px; margin:0; color:var(--text); }
+.elec-title-row p,.elec-property-detail p,.elec-muted { margin:8px 0; font-size:12px; line-height:1.6; color:var(--muted); }
+.elec-empty { text-align:center; padding:48px 16px; }
+.elec-empty p,.elec-empty-message { font-size:13px; color:var(--muted); }
+.elec-empty-message { padding:20px 0; }
+.elec-secondary,.elec-property-tabs button,.elec-filter button,.elec-period-actions button,.elec-minor-btn { border:1px solid var(--line); background:var(--surface-hover); border-radius:9px; color:var(--text); padding:9px 12px; font-size:12px; font-weight:650; }
+.elec-secondary:hover,.elec-property-tabs button:hover,.elec-filter button:hover,.elec-period-actions button:hover { border-color:var(--bright); }
+.elec-property-tabs { display:flex; gap:7px; overflow-x:auto; padding:20px 0; }
+.elec-property-tabs button { flex-shrink:0; white-space:nowrap; }
+.elec-property-tabs button.active,.elec-filter button.active { border-color:var(--bright); background:rgba(249,115,22,.15); color:var(--text); }
+.elec-property-detail { padding:10px 0 19px; }
+.elec-tenant-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:10px; }
+.elec-tenant { display:grid; gap:6px; padding:13px; border:1px solid var(--line); border-radius:10px; }
+.elec-tenant strong { font-size:12px; } .elec-tenant small { color:var(--muted); font-size:11px; }
+.elec-history-head { margin-top:28px; padding:0 0 13px; border-bottom:1px solid var(--line); }
+.elec-filter { display:flex; flex-wrap:wrap; gap:6px; }
+.elec-filter button { padding:7px 9px; }
+.elec-period-list { display:grid; gap:10px; padding-top:13px; }
+.elec-period { border:1px solid var(--line); border-radius:11px; overflow:hidden; }
+.elec-period summary { cursor:pointer; display:flex; justify-content:space-between; gap:20px; align-items:center; padding:16px; }
+.elec-period summary > span { display:grid; gap:6px; }
+.elec-period summary strong { font-size:13px; }
+.elec-period summary small { font-size:11px; color:var(--muted); }
+.elec-period[open] summary { border-bottom:1px solid var(--line); }
+.elec-period-body { padding:14px 16px; }
+.elec-bill-table-wrap { max-width:100%; overflow-x:auto; }
+.elec-bill-table { border-collapse:collapse; width:100%; min-width:620px; text-align:left; font-size:12px; }
+.elec-bill-table th,.elec-bill-table td { padding:12px 9px; border-bottom:1px solid var(--line); }
+.elec-bill-table th { color:var(--muted); }
+.elec-period-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; padding-top:14px; }
+.elec-period-actions .elec-danger { color:#fca5a5; border-color:rgba(220,38,38,.5); }
+.elec-bill-table select,.elec-form input,.elec-form select,.elec-form textarea { width:100%; min-width:0; color:var(--text); background:var(--surface-strong); border:1px solid var(--line); border-radius:9px; padding:10px; color-scheme:dark; }
+.buta-v2[data-mode="light"] .elec-bill-table select,.buta-v2[data-mode="light"] .elec-form input,.buta-v2[data-mode="light"] .elec-form select,.buta-v2[data-mode="light"] .elec-form textarea { color-scheme:light; }
+.elec-message { display:flex; justify-content:space-between; gap:12px; padding:13px; font-size:12px; border:1px solid rgba(220,38,38,.5); border-radius:10px; background:rgba(220,38,38,.09); }
+.elec-message button { border:0; background:transparent; text-decoration:underline; color:var(--text); }
+.elec-backdrop { position:fixed; inset:0; z-index:70; display:grid; place-items:center; background:rgba(0,0,0,.72); padding:16px; }
+.elec-dialog { width:min(680px,100%); max-height:min(88vh,850px); overflow:auto; padding:24px; border-radius:16px; border:1px solid var(--line); color:var(--text); background:var(--surface-strong); box-shadow:0 16px 60px rgba(0,0,0,.4); }
+.elec-close { border:0; background:transparent; color:var(--text); font-size:24px; }
+.elec-form { display:grid; gap:16px; margin-top:20px; }
+.elec-form label { display:grid; gap:7px; font-size:12px; font-weight:650; }
+.elec-form input:focus,.elec-form select:focus,.elec-form textarea:focus,.elec-bill-table select:focus { outline:2px solid var(--bright); outline-offset:1px; }
+.elec-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.elec-tenant-input { display:grid; grid-template-columns:1fr 1fr auto; align-items:end; gap:9px; padding:12px; border:1px solid var(--line); border-radius:10px; }
+.elec-tenant-input .elec-radio { grid-column:1/-1; display:flex; align-items:center; gap:9px; }
+.elec-tenant-input .elec-radio input { width:auto; }
+.elec-dialog-actions { display:flex; justify-content:flex-end; gap:10px; padding-top:10px; }
+@media(max-width:700px) {
+  .elec-summary { grid-template-columns:1fr; }
+  .elec-stat { padding:14px; gap:3px; }
+  .elec-tenant-input { grid-template-columns:minmax(0,1fr); }
+  .elec-two { grid-template-columns:1fr; }
+  .elec-dialog { padding:18px; max-height:90vh; }
+  .elec-content { padding:16px; }
+}
+
+.elec-property-filters { margin-top:18px; }
+.elec-property-detail .elec-period-actions { padding-top:0; }
+.elec-property-detail .elec-danger { color:#fca5a5; border-color:rgba(220,38,38,.5); }
+.buta-v2[data-mode="light"] .elec-property-detail .elec-danger { color:#991b1b; }
+
+.elec-reconciliation { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:12px; align-items:center; margin-top:14px; padding-top:16px; border-top:1px solid var(--line); }
+.elec-reconciliation > div:not([role="status"]) { display:grid; gap:5px; }
+.elec-reconciliation small { color:var(--muted); font-size:11px; }
+.elec-reconciliation strong { color:var(--text); font-size:13px; }
+.elec-reconciliation [role="status"] { padding:9px 12px; border-radius:8px; font-size:12px; font-weight:700; }
+.elec-reconciliation-match { color:#059669; background:rgba(5,150,105,.10); }
+.elec-reconciliation-mismatch { color:#dc2626; background:rgba(220,38,38,.10); }
+.elec-bill-table td small { font-size:10px; color:var(--muted); }
+
+/* Property selector: stack names on phones instead of forcing horizontal scrolling. */
+@media (max-width:639px) {
+  .elec-property-tabs {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:8px;
+    overflow-x:visible;
+    padding:12px 0;
+  }
+  .elec-property-tabs button {
+    min-width:0;
+    width:100%;
+    flex-shrink:1;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:left;
+    padding:12px 14px;
+  }
+}
+
+/* Keep the full billing table on tablet/desktop; swap to nested tenant disclosures on phones. */
+.elec-mobile-tenants { display:none; }
+@media (max-width:639px) {
+  .elec-period-body { min-width:0; padding:12px; }
+  .elec-period-body > .elec-bill-table-wrap { display:none; }
+  .elec-mobile-tenants { display:grid; gap:9px; }
+  .elec-mobile-tenant { min-width:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .elec-period .elec-mobile-tenant > summary {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    min-height:56px; padding:13px; border:0; background:var(--surface-hover);
+  }
+  .elec-mobile-tenant > summary > span { display:grid; gap:5px; min-width:0; }
+  .elec-mobile-tenant > summary > span:last-child { text-align:right; flex-shrink:0; }
+  .elec-mobile-tenant > summary strong { font-size:12px; overflow-wrap:anywhere; }
+  .elec-mobile-tenant > summary small { font-size:11px; color:var(--muted); }
+  .elec-period[open] .elec-mobile-tenant[open] > summary { border-bottom:1px solid var(--line); }
+  .elec-mobile-tenant-body { display:grid; gap:14px; padding:13px; }
+  .elec-mobile-tenant-body dl { display:grid; gap:10px; margin:0; }
+  .elec-mobile-tenant-body dl > div { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .elec-mobile-tenant-body dt { color:var(--muted); font-size:12px; }
+  .elec-mobile-tenant-body dd { margin:0; text-align:right; font-size:12px; font-weight:650; color:var(--text); }
+  .elec-mobile-tenant-body label { display:grid; gap:8px; font-size:12px; color:var(--muted); }
+  .elec-mobile-tenant-body select { width:100%; min-width:0; padding:10px; border:1px solid var(--line); border-radius:9px; color:var(--text); background:var(--surface-strong); }
+  .elec-reconciliation { grid-template-columns:minmax(0,1fr); }
+}

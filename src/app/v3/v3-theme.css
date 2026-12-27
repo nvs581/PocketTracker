@@ -1,0 +1,476 @@
+/* ==========================================================================
+   Project BuTA V3 — Sleek Dark-First Modern Theme (Mobile-First)
+   Revamps all 5 sections (Funds, Salary, Money Lent, Allowance, Electricity)
+   and EVERY popup/modal/drawer/confirm dialog into mobile-first bottom sheets.
+   ========================================================================== */
+@import "../v2-demo/demo.css";
+
+.v3-root {
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-2: #18181b;
+  --panel: #111114;
+  --ink: #f4f4f5;
+  --text: #e4e4e7;
+  --bright: #ffffff;
+  --muted: #b4b4be;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-ink: #34d399;
+  --shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.8);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   1. MODULE STAGE, PANELS, CARDS & TABLES (ALL 5 SECTIONS)
+   ========================================================================== */
+.v3-module-stage {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.v3-module-stage .buta-panel {
+  background: rgba(17, 17, 20, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  box-shadow: 0 14px 36px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Strip harsh V2 orange top-stripes and unify KPI/stat cards across all 5 modules */
+.v3-module-stage .fd-kpi,
+.v3-module-stage .fd-card,
+.v3-module-stage .fd-bank-card,
+.v3-module-stage .buta-lent-kpi,
+.v3-module-stage .salary-kpi,
+.v3-module-stage .elec-kpi,
+.v3-module-stage .allowance-kpi {
+  background: rgba(24, 24, 27, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+/* Allow drawer/card buttons to wrap cleanly instead of overflowing their box */
+.v3-module-stage .buta-lent-drawer button,
+.v3-module-stage .salary-dialog button,
+.v3-module-stage .fd-modal button,
+.v3-module-stage .elec-dialog button {
+  white-space: normal;
+  word-break: break-word;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+/* Clean mobile action bars & filter rows (left-aligned, never cluttered) */
+.v3-module-stage .salary-bar-actions,
+.v3-module-stage .salary-row-actions,
+.v3-module-stage .elec-period-actions,
+.v3-module-stage .elec-property-actions,
+.v3-module-stage .buta-lent-toolbar,
+.v3-module-stage .fd-toolbar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+/* V3 Pagination bar */
+.v3-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  color: #b4b4be;
+}
+
+.v3-pagination-size,
+.v3-pagination-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.v3-pagination-size select {
+  width: auto !important;
+  min-width: 58px !important;
+  min-height: 32px !important;
+  padding: 4px 28px 4px 10px !important;
+  font-size: 12px !important;
+  border-radius: 8px !important;
+}
+
+.v3-pagination-range,
+.v3-pagination-page {
+  font-variant-numeric: tabular-nums;
+  color: #a1a1aa;
+  white-space: nowrap;
+}
+
+.v3-pagination-nav button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e4e7;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.v3-pagination-nav button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.v3-pagination-nav button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Subtle dark scrollbars inside tables and drawers */
+.v3-root *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.v3-root *::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.v3-root *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Tabular numbers everywhere for crisp financial alignment */
+.v3-module-stage table,
+.v3-module-stage strong,
+.v3-module-stage td,
+.v3-module-stage th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tables across Money Lent, Funds, Salary, Electricity */
+.v3-module-stage .buta-lent-table-wrap,
+.v3-module-stage .elec-bill-table-wrap {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  background: rgba(15, 15, 18, 0.6);
+}
+
+.v3-module-stage table thead {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.v3-module-stage table th {
+  color: #a1a1aa !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.v3-module-stage table td {
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  color: #e4e4e7;
+}
+
+.v3-module-stage table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015) !important;
+}
+
+.v3-module-stage table tbody tr:hover {
+  background: rgba(16, 185, 129, 0.05) !important;
+}
+
+/* Mobile cards inside Money Lent & other responsive lists */
+.v3-module-stage .buta-lent-mobile-card {
+  background: rgba(24, 24, 27, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 16px !important;
+}
+
+/* ==========================================================================
+   2. UNIFIED PILL TABS & FILTERS (CLEAN WRAPPING CHIPS — NO CUT-OFF SCROLL)
+   ========================================================================== */
+.v3-module-stage .fd-tabs,
+.v3-module-stage .buta-lent-tabs,
+.v3-module-stage .salary-tabs,
+.v3-module-stage .elec-property-tabs,
+.v3-module-stage .elec-filter {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  overflow-x: visible !important;
+  border-bottom: none !important;
+  padding: 5px !important;
+  background: rgba(24, 24, 27, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+/* Hide legacy V2 staging badges inside V3 */
+.v3-module-stage .fd-eyebrow,
+.v3-module-stage .buta-eyebrow,
+.v3-module-stage .salary-eyebrow,
+.v3-module-stage .elec-eyebrow {
+  display: none !important;
+}
+
+.v3-module-stage .fd-tabs button,
+.v3-module-stage .buta-lent-tabs button,
+.v3-module-stage .salary-tabs button,
+.v3-module-stage .salary-filters button,
+.v3-module-stage .elec-property-tabs button,
+.v3-module-stage .elec-filter button {
+  min-height: 34px;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  background: transparent;
+  color: #a1a1aa !important;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  text-align: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.v3-module-stage .fd-tabs button.fd-active,
+.v3-module-stage .buta-lent-tabs button.selected,
+.v3-module-stage .salary-tabs button.selected,
+.v3-module-stage .salary-filters button.selected,
+.v3-module-stage .elec-property-tabs button.active,
+.v3-module-stage .elec-filter button.active {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #34d399 !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+/* ==========================================================================
+   3. UNIFIED INPUTS, SELECTS & BUTTONS (44px TOUCH TARGETS ON MOBILE)
+   ========================================================================== */
+.v3-root input:not([type="checkbox"]):not([type="radio"]),
+.v3-root select,
+.v3-root textarea {
+  background-color: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  color: #f4f4f5 !important;
+  min-height: 42px;
+  padding: 8px 12px;
+  font-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Crisp custom dropdown chevron on ALL selects across all views */
+.v3-root select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  padding-right: 36px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 11px center !important;
+  background-size: 15px 15px !important;
+}
+
+.v3-root input:not([type="checkbox"]):not([type="radio"]):focus,
+.v3-root select:focus,
+.v3-root textarea:focus {
+  border-color: #10b981 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
+}
+
+.v3-root .buta-primary-btn,
+.v3-root .salary-primary,
+.v3-root .elec-primary,
+.v3-root .fd-primary {
+  background: #10b981 !important;
+  color: #052e16 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  min-height: 40px;
+  padding: 8px 16px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.v3-root .buta-primary-btn:hover,
+.v3-root .salary-primary:hover,
+.v3-root .elec-primary:hover,
+.v3-root .fd-primary:hover {
+  background: #34d399 !important;
+}
+
+.v3-root .salary-secondary,
+.v3-root .elec-secondary,
+.v3-root .fd-secondary {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 12px !important;
+  min-height: 40px;
+}
+
+.v3-root .salary-secondary:hover,
+.v3-root .elec-secondary:hover,
+.v3-root .fd-secondary:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+}
+
+/* ==========================================================================
+   4. ALL POPUPS, MODALS, DRAWERS & CONFIRM DIALOGS (MOBILE-FIRST BOTTOM SHEETS)
+   Covers: Funds (.fd-backdrop/.fd-modal), Money Lent (.buta-lent-overlay/
+   .buta-lent-drawer/.buta-lent-new-modal), Salary & Allowance (.salary-backdrop/
+   .salary-dialog), Electricity (.elec-backdrop/.elec-dialog), Shared
+   (.buta-modal-backdrop/.buta-modal, .buta-confirm-dialog).
+   ========================================================================== */
+@keyframes v3SheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.v3-root .fd-backdrop,
+.v3-root .salary-backdrop,
+.v3-root .elec-backdrop,
+.v3-root .buta-modal-backdrop,
+.v3-root .buta-lent-overlay {
+  background: rgba(4, 4, 8, 0.78) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  padding: 16px;
+}
+
+.v3-root .fd-modal,
+.v3-root .fd-month-modal,
+.v3-root .salary-dialog,
+.v3-root .elec-dialog,
+.v3-root .buta-modal,
+.v3-root .buta-lent-new-modal,
+.v3-root .buta-lent-drawer {
+  background: #111114 !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.85) !important;
+  animation: v3SheetUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Close buttons inside all modals */
+.v3-root .fd-modal-head button,
+.v3-root .salary-dialog-head > button,
+.v3-root .buta-lent-drawer-head > button,
+.v3-root .buta-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #a1a1aa !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.v3-root .fd-modal-head button:hover,
+.v3-root .salary-dialog-head > button:hover,
+.v3-root .buta-lent-drawer-head > button:hover,
+.v3-root .buta-modal-close:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* Native shared confirm dialog (top layer) */
+.buta-confirm-dialog {
+  background: #111114 !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.85) !important;
+}
+
+.buta-confirm-dialog::backdrop {
+  background: rgba(4, 4, 8, 0.78) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Mobile (< 640px): Transform EVERY popup/modal/drawer into a sleek bottom sheet */
+@media (max-width: 639px) {
+  .v3-root .fd-backdrop,
+  .v3-root .salary-backdrop,
+  .v3-root .elec-backdrop,
+  .v3-root .buta-modal-backdrop,
+  .v3-root .buta-lent-overlay {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  .v3-root .fd-modal,
+  .v3-root .fd-month-modal,
+  .v3-root .salary-dialog,
+  .v3-root .elec-dialog,
+  .v3-root .buta-modal,
+  .v3-root .buta-lent-new-modal,
+  .v3-root .buta-lent-drawer {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 90dvh !important;
+    border-radius: 24px 24px 0 0 !important;
+    border-bottom: none !important;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom)) !important;
+    margin: 0 !important;
+  }
+
+  /* Subtle drag handle pill at top of mobile bottom sheets */
+  .v3-root .fd-modal::before,
+  .v3-root .salary-dialog::before,
+  .v3-root .elec-dialog::before,
+  .v3-root .buta-modal::before,
+  .v3-root .buta-lent-new-modal::before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: -6px auto 14px;
+  }
+
+  .v3-root .salary-dialog-actions,
+  .v3-root .elec-dialog-actions {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .v3-root .salary-dialog-actions > button,
+  .v3-root .elec-dialog-actions > button {
+    width: 100%;
+    min-height: 44px;
+  }
+}

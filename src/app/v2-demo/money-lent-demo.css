@@ -1,0 +1,208 @@
+/* Money Lent V2 prototype: all styles scoped to the standalone demo. */
+.buta-lent{display:grid;gap:16px;min-width:0}
+.buta-lent-highlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.buta-lent-stat{min-width:0;min-height:138px;padding:19px 20px;display:flex;flex-direction:column;gap:14px}
+.buta-lent-stat>span{font-size:12px;font-weight:650;color:var(--muted)}
+.buta-lent-stat>strong{font-size:clamp(20px,2vw,30px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere}
+.buta-lent-stat>small{font-size:11px;color:var(--muted)}
+.buta-lent-upcoming{gap:10px}
+.buta-lent-loan-unit{font-size:12px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.buta-lent-due-estimates{display:grid;gap:7px}
+.buta-lent-due-estimates>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.buta-lent-due-estimates>div>span{font-size:11px;color:var(--muted)}
+.buta-lent-due-estimates>div>strong{font-size:clamp(13px,1.15vw,17px);font-variant-numeric:tabular-nums;text-align:right}
+.buta-lent-primary{border-color:rgba(249,115,22,.42);background:linear-gradient(130deg,rgba(249,115,22,.17),rgba(249,115,22,.045))}
+.buta-lent-panel{padding:22px;min-width:0;container-type:inline-size}
+.buta-lent-panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:21px}
+.buta-lent-panel-head h2{font-size:18px;font-weight:750;margin:0}
+.buta-lent-panel-head p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.buta-lent-add,.buta-lent-save{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:9px 13px;border:1px solid rgba(249,115,22,.55);border-radius:10px;color:var(--text);background:rgba(249,115,22,.13);font-size:12px!important;font-weight:750!important}
+.buta-lent-add:hover{background:rgba(249,115,22,.24)}
+.buta-lent-tabs{display:flex;align-items:end;gap:18px;border-bottom:1px solid var(--line);overflow-x:auto}
+.buta-lent-tabs button{min-height:42px;flex-shrink:0;padding:0 2px;display:flex;align-items:center;gap:7px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font-size:12px;font-weight:650}
+.buta-lent-tabs button.selected{color:var(--bright);border-color:#f97316}
+.buta-lent-tabs button span{padding:2px 7px;background:rgba(131,144,137,.14);border-radius:10px;font-size:10px;color:var(--muted)}
+.buta-lent-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:20px 0 16px}
+.buta-lent-search{display:flex;align-items:center;gap:9px;flex:1 1 230px;min-height:41px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-strong);color:var(--muted)}
+.buta-lent-search:focus-within{border-color:rgba(249,115,22,.6)}
+.buta-lent-search input{flex:1;min-width:0;height:38px;border:0;outline:0;background:transparent;color:var(--text);font-size:12px}
+.buta-lent-search input::placeholder{color:var(--quiet)}
+.buta-lent-filters{display:flex;gap:3px;padding:4px;border-radius:10px;border:1px solid var(--line);background:var(--surface-strong)}
+.buta-lent-filters button{white-space:nowrap;min-height:30px;padding:5px 10px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:11px;font-weight:650}
+.buta-lent-filters button.selected{background:rgba(249,115,22,.19);color:var(--bright)}
+.buta-lent-sort{display:inline-grid;grid-template-columns:max-content 14px;align-items:center;gap:7px;flex:0 0 auto;min-height:41px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-strong);color:var(--text);font-size:12px;white-space:nowrap;cursor:pointer}
+.buta-lent-sort-width{grid-column:1;grid-row:1;visibility:hidden;pointer-events:none}
+.buta-lent-sort select{grid-column:1;grid-row:1;min-width:0;width:100%;height:39px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--text);font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;color-scheme:dark}
+.buta-lent-sort select option{background:#182327;color:#f4f5f1}
+.buta-v2[data-mode="light"] .buta-lent-sort select{color-scheme:light}
+.buta-v2[data-mode="light"] .buta-lent-sort select option{background:#ffffff;color:#1b2b2a}
+.buta-lent-sort svg{grid-column:2;grid-row:1;pointer-events:none;color:var(--muted)}
+.buta-lent-sort:focus-within{outline:2px solid rgba(249,115,22,.65);outline-offset:2px}
+.buta-lent-table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.buta-lent-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:12px}
+.buta-lent-table thead{background:rgba(110,132,129,.09)}
+.buta-lent-table th{height:42px;padding:10px 12px;color:var(--muted);font-weight:700;font-size:11px}
+.buta-lent-table td{padding:14px 12px;border-top:1px solid var(--line);color:var(--text)}
+.buta-lent-table tbody tr:hover{background:rgba(107,123,112,.055)}
+.buta-lent-person{display:flex;align-items:center;gap:11px;min-width:160px}
+.buta-lent-person>span:last-child{min-width:0}
+.buta-lent-person strong,.buta-lent-person small{display:block}
+.buta-lent-person strong{font-size:12px;font-weight:750}
+.buta-lent-person small{font-size:10px;color:var(--muted);margin-top:5px}
+.buta-lent-initial{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(15,118,110,.16);color:#55d3ba;font-size:11px;font-weight:800}
+.buta-v2[data-mode="light"] .buta-lent-initial{color:#07665b}
+.buta-lent-type{font-size:11px;border-radius:20px;padding:5px 9px;background:rgba(249,115,22,.12);color:var(--bright)}
+.buta-lent-type.self{background:rgba(23,144,134,.13);color:var(--positive)}
+.buta-lent-amount{font-weight:800;font-size:13px!important}
+.buta-lent-due{font-size:11px;color:var(--muted)}
+.buta-lent-cell-sub{display:block;color:var(--quiet);font-size:10px;margin-top:5px}
+.buta-lent-details{display:inline-flex;align-items:center;gap:5px;padding:7px 8px;min-height:36px;border-radius:8px;border:0;background:transparent;color:var(--bright);white-space:nowrap;font-weight:700;font-size:11px}
+.buta-lent-details svg{width:14px;height:14px}
+.buta-lent-details:hover{background:rgba(249,115,22,.13)}
+.buta-lent-result-count{margin-top:14px;font-size:11px;color:var(--muted)}
+.buta-lent-empty{padding:50px 10px;text-align:center;font-size:13px;color:var(--muted)}
+.buta-lent-mobile-list{display:none}
+.buta-lent-alert{display:flex;align-items:center;gap:10px;min-height:42px;padding:10px 14px;background:rgba(12,143,122,.12);border:1px solid rgba(45,181,149,.26);border-radius:10px;font-size:12px;color:var(--text)}
+.buta-lent-alert>svg{flex:none;color:var(--positive)}
+.buta-lent-alert button{margin-left:auto;flex:none;border:0;background:transparent;color:var(--muted)}
+.buta-lent-overlay{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end;background:rgba(2,8,10,.66)}
+.buta-lent-drawer{display:flex;flex-direction:column;min-height:0;width:min(510px,100%);background:var(--surface-strong);border-left:1px solid var(--line);box-shadow:-18px 0 50px rgba(0,0,0,.17)}
+.buta-lent-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px;border-bottom:1px solid var(--line)}
+.buta-lent-drawer-head small{display:block;margin-bottom:7px;color:var(--bright);font-size:10px;letter-spacing:.11em;font-weight:750}
+.buta-lent-drawer-head h2{font-size:22px;font-weight:750;letter-spacing:-.03em;margin:0}
+.buta-lent-drawer-head>button{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted)}
+
+/* Keep Edit loan visible in the drawer header on mobile, tablet, and desktop. */
+.buta-lent-drawer-head>div:first-child{min-width:0;overflow-wrap:anywhere}
+.buta-lent-header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.buta-lent-header-actions button{min-height:36px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted)}
+.buta-lent-header-actions .buta-lent-edit-trigger{padding:8px 11px;font-size:11px;font-weight:700;color:var(--bright);background:rgba(249,115,22,.13);border-color:rgba(249,115,22,.4)}
+.buta-lent-header-actions .buta-lent-header-close{width:36px;display:grid;place-items:center}
+.buta-lent-header-actions button:disabled{opacity:.45;cursor:not-allowed}
+
+.buta-lent-drawer-scroll{flex:1;overflow:auto;padding:24px}
+.buta-lent-balance{background:linear-gradient(110deg,rgba(249,115,22,.14),rgba(15,118,110,.08));border:1px solid rgba(249,115,22,.28);border-radius:12px;padding:22px;margin-bottom:20px}
+.buta-lent-balance>span{display:block;color:var(--muted);font-size:12px}
+.buta-lent-balance>strong{display:block;font-size:30px;margin:12px 0 20px;letter-spacing:-.04em}
+.buta-lent-progress{width:100%;height:8px;border-radius:8px;background:rgba(160,160,150,.18);overflow:hidden}
+.buta-lent-progress>span{display:block;height:100%;background:#f97316;border-radius:8px}
+.buta-lent-balance>small{display:block;margin-top:9px;font-size:11px;color:var(--muted)}
+.buta-lent-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;padding:10px 0 21px;margin:0;border-bottom:1px solid var(--line)}
+.buta-lent-detail-grid div{min-width:0}
+.buta-lent-detail-grid dt{font-size:11px;color:var(--muted)}
+.buta-lent-detail-grid dd{font-size:13px;font-weight:700;margin:6px 0 0;overflow-wrap:anywhere}
+.buta-lent-history-title{margin:21px 0 13px;font-size:15px;font-weight:750}
+.buta-lent-history{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.buta-lent-history>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border-bottom:1px solid var(--line);font-size:12px}
+.buta-lent-history>div:last-child{border-bottom:0}
+.buta-lent-history strong,.buta-lent-history small{display:block}
+.buta-lent-history small{margin-top:5px;font-size:11px;color:var(--muted)}
+.buta-lent-history b{white-space:nowrap;font-size:12px}
+.buta-lent-no-history{color:var(--muted);font-size:12px}
+.buta-lent-payment{margin-top:25px;padding-top:21px;border-top:1px solid var(--line)}
+.buta-lent-payment h3{font-size:15px;font-weight:750;margin:0}
+.buta-lent-payment p,.buta-lent-new-form>p{font-size:12px;color:var(--muted);line-height:1.65;margin:8px 0 18px}
+.buta-lent-payment label,.buta-lent-new-form label{display:grid;gap:7px;font-size:12px;font-weight:650;margin-bottom:14px}
+.buta-lent-payment input,.buta-lent-new-form input,.buta-lent-new-form select{width:100%;min-width:0;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}
+.buta-lent-payment input:focus,.buta-lent-new-form input:focus,.buta-lent-new-form select:focus{outline:2px solid rgba(249,115,22,.55);outline-offset:1px}
+.buta-lent-input-prefix{position:relative}
+.buta-lent-input-prefix>span{position:absolute;top:12px;left:13px;color:var(--muted);font-size:13px}
+.buta-lent-input-prefix input{padding-left:30px}
+.buta-lent-save{width:100%;min-height:42px;margin-top:5px;background:#c2410c;color:#fff}
+.buta-lent-save:hover{background:#ea580c}
+.buta-lent-error{font-size:12px;color:#ff986b;margin:9px 0}
+.buta-lent-new-modal{width:min(450px,calc(100% - 25px));max-height:calc(100svh - 35px);overflow-y:auto;margin:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface-strong);box-shadow:0 18px 50px rgba(0,0,0,.24)}
+.buta-lent-new-form{padding:22px 24px 25px}
+@media(max-width:1180px){.buta-lent-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.buta-lent-table-wrap{display:none}.buta-lent-mobile-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+/* Use the card layout whenever the portfolio panel cannot fit its table, including tablet landscape. */
+@container (max-width:1024px){
+  .buta-lent-table-wrap{display:none}
+  .buta-lent-mobile-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:650px){
+  .buta-lent-highlights{gap:9px}
+  .buta-lent-stat{padding:14px;min-height:119px;gap:11px}
+  .buta-lent-stat>span{font-size:11px}
+  .buta-lent-stat>strong{font-size:clamp(17px,4.6vw,23px)}
+  .buta-lent-stat>small{font-size:10px}
+  .buta-lent-panel{padding:15px}
+  .buta-lent-panel-head h2{font-size:16px}
+  .buta-lent-panel-head p{line-height:1.4}
+  .buta-lent-add{font-size:11px!important;white-space:nowrap;padding:8px}
+  .buta-lent-tabs{gap:12px}
+  .buta-lent-tabs button{font-size:11px}
+  .buta-lent-toolbar{gap:9px}
+  .buta-lent-search{flex-basis:100%}
+  .buta-lent-filters{flex:1;justify-content:space-around}
+  .buta-lent-filters button{padding:5px 7px}
+  .buta-lent-mobile-list{grid-template-columns:1fr}
+  .buta-lent-drawer-head,.buta-lent-drawer-scroll{padding:18px}
+  .buta-lent-new-form{padding:18px}
+}
+@media(max-width:350px){.buta-lent-panel-head{flex-wrap:wrap}.buta-lent-add{width:100%}.buta-lent-filters{width:100%}.buta-lent-sort{max-width:100%}}
+@media (prefers-reduced-transparency: reduce){.buta-lent-panel{backdrop-filter:none;-webkit-backdrop-filter:none}}
+.buta-lent-mobile-card{border:1px solid var(--line);border-radius:11px;padding:14px;background:var(--surface-strong);min-width:0}
+.buta-lent-mobile-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.buta-lent-mobile-top .buta-lent-person{min-width:0}
+.buta-lent-mobile-top .buta-lent-person strong{overflow-wrap:anywhere}
+.buta-lent-mobile-top .buta-lent-due{white-space:nowrap}
+.buta-lent-mobile-amount{display:grid;gap:5px;margin:17px 0 12px}
+.buta-lent-mobile-amount span{font-size:11px;color:var(--muted)}
+.buta-lent-mobile-amount strong{font-size:23px;letter-spacing:-.03em}
+.buta-lent-mobile-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;padding-bottom:12px}
+.buta-lent-mobile-open{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 0 0;border:0;border-top:1px solid var(--line);color:var(--bright);background:transparent;text-align:left;font-size:12px;font-weight:750}
+
+/* Distinct transaction modes keep principal, interest, and advances explicit. */
+.buta-lent-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;margin:4px 0 19px;border:0}
+.buta-lent-modes legend{padding:0;margin-bottom:9px;color:var(--muted);font-weight:700;font-size:12px}
+.buta-lent-payment .buta-lent-modes label{display:flex;align-items:center;gap:8px;min-height:46px;margin:0;padding:10px;border:1px solid var(--line);border-radius:9px;color:var(--text);background:var(--surface);font-size:11px;line-height:1.3;cursor:pointer}
+.buta-lent-payment .buta-lent-modes label.active{border-color:#f97316;background:rgba(249,115,22,.13)}
+.buta-lent-payment .buta-lent-modes input{width:16px;height:16px;min-height:0;margin:0;flex-shrink:0;accent-color:#f97316}
+.buta-lent-help,.buta-lent-payment-preview{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);padding:11px;margin:8px 0!important;font-size:12px;line-height:1.6}
+.buta-lent-payment-preview{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.buta-lent-payment-preview strong{color:var(--text);font-size:15px}
+.buta-lent-funds-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,140px);align-items:start;gap:10px;padding:13px;margin:17px 0 4px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.buta-lent-funds-link>span{min-width:0;overflow-wrap:anywhere}
+.buta-lent-funds-link>button{width:100%;max-width:none;overflow-wrap:anywhere}
+.buta-lent-funds-link strong,.buta-lent-funds-link small{display:block}
+.buta-lent-funds-link strong{font-size:12px}
+.buta-lent-funds-link small{margin-top:6px;max-width:260px;font-size:11px;color:var(--muted);line-height:1.45}
+.buta-lent-funds-link button{flex-shrink:0;max-width:140px;min-height:40px;padding:8px 10px;border:1px solid rgba(249,115,22,.4);border-radius:8px;background:rgba(249,115,22,.13);color:var(--bright);font-size:11px;font-weight:700}
+.buta-lent-new-form label.buta-lent-checkbox{display:flex;flex-direction:row;align-items:flex-start;gap:11px;padding:14px;margin:4px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.buta-lent-new-form .buta-lent-checkbox input{width:18px;height:18px;min-height:0;margin:0;flex-shrink:0;accent-color:#f97316}
+.buta-lent-checkbox strong,.buta-lent-checkbox small{display:block}
+.buta-lent-checkbox strong{font-size:13px}
+.buta-lent-checkbox small{margin-top:5px;color:var(--muted);font-size:11px;font-weight:400;line-height:1.55}
+.buta-lent-history small{overflow-wrap:anywhere}
+@media(max-width:420px){
+ .buta-lent-modes{grid-template-columns:1fr}
+ .buta-lent-payment .buta-lent-modes label{min-height:40px}
+}
+
+/* Keep lifecycle actions stacked in the right column at all screen sizes. */
+.buta-lent-status-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%}
+.buta-lent-status-actions button{width:100%;max-width:none;overflow-wrap:anywhere}
+.buta-lent-status-actions button:disabled{cursor:not-allowed;opacity:.42}
+
+/* V2 parity: loan correction and grouping controls. */
+.buta-lent-panel-head{flex-wrap:wrap}
+.buta-lent-history>div>span{flex:1;min-width:0}
+.buta-lent-history>div>button{flex-shrink:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--bright);padding:6px 9px;font-size:11px}
+.buta-lent-history>div>button:disabled{opacity:.5}
+.buta-lent-new-form fieldset{border:0;padding:0;margin:4px 0 18px;min-width:0}
+.buta-lent-new-form fieldset legend{font-size:12px;color:var(--muted);margin-bottom:8px}
+@media(max-width:650px){
+  .buta-lent-panel-head{gap:9px}
+  .buta-lent-panel-head>div{flex:1 1 100%}
+  .buta-lent-add{flex:1;white-space:normal!important}
+  .buta-lent-history>div{flex-wrap:wrap}
+}
+
+/* Semi-monthly loan schedule and prefilled interest amounts, matching V2 surfaces. */
+.buta-lent-schedule-hint { display: block; font-size: 11px; line-height: 1.5; color: var(--muted); font-weight: 400; }
+.buta-lent-suggested-interest { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 8px 0 14px; padding: 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; font-size: 12px; line-height: 1.5; }
+.buta-lent-suggested-interest strong { color: var(--text); }
+.buta-lent-suggested-interest button { flex-shrink: 0; padding: 9px 10px; border: 1px solid rgba(249,115,22,.4); border-radius: 8px; background: rgba(249,115,22,.13); color: var(--bright); font-size: 11px; font-weight: 700; }
+.buta-lent-suggested-interest button:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 420px) { .buta-lent-suggested-interest { align-items: flex-start; } }

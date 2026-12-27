@@ -1,0 +1,12 @@
+.allowance-demo .allowance-month-header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.allowance-demo .allowance-month-header h2 { margin:0; font-size:17px; color:var(--text); }
+.allowance-demo .allowance-month-actions { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.allowance-demo .allowance-month-remaining { display:grid; gap:4px; text-align:right; }
+.allowance-demo .allowance-month-remaining small { color:var(--muted); }
+.allowance-demo .allowance-month-remaining strong { font-size:18px; color:var(--text); }
+.allowance-demo .allowance-over { color:#fca5a5 !important; }
+.buta-v2[data-mode="light"] .allowance-demo .allowance-over { color:#b91c1c !important; }
+.allowance-demo .allowance-warning { border:1px solid rgba(220,38,38,.45); background:rgba(220,38,38,.1); border-radius:10px; padding:13px; color:var(--text); font-size:13px; display:grid; gap:10px; }
+.allowance-demo .allowance-warning textarea { margin-top:7px; }
+.allowance-demo .allowance-expense-row strong { font-size:14px; }
+@media(max-width:570px){ .allowance-demo .allowance-month-actions { width:100%; justify-content:space-between; } .allowance-demo .allowance-month-remaining { text-align:left; } }

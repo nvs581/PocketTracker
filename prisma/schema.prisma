@@ -1,0 +1,544 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Auth (Better Auth + App User) ----------
+
+model AuthUser {
+  id            String        @id
+  name          String
+  email         String        @unique
+  emailVerified Boolean       @default(false)
+  image         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  sessions      AuthSession[]
+  accounts      AuthAccount[]
+}
+
+model AuthSession {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AuthAccount {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  AuthUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model AuthVerification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime? @default(now())
+  updatedAt  DateTime? @updatedAt
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  authUserId String?  @unique
+  email      String   @unique
+  createdAt  DateTime @default(now())
+
+  loans             Loan[]
+  expenses          Expense[]
+  bankBalances      BankBalance[]
+  savingsFunds      SavingsFund[]
+  salaryRecords     SalaryRecord[]
+  subscriptions     SubscriptionDefault[]
+  savingsGoals      SavingsGoal[]
+  incomeSources     IncomeSource[]
+  properties        Property[]
+  allowanceExpenses AllowanceExpense[]
+  salaryFiledYears SalaryFiledYear[]
+  salaryRecurringConfig SalaryRecurringConfig?
+  v2MutationReceipts V2MutationReceipt[]
+}
+
+model Loan {
+  id               Int       @id @default(autoincrement())
+  userId           Int
+  name             String
+  middleman        String?
+  principal        Float
+  remainingBalance Float
+  interestRate     Float
+  paymentFrequency String    @default("monthly") // monthly | semi_monthly
+  interestScheduleStart DateTime? // first date under semi-monthly scheduling; excludes prior periods
+  status           String    @default("active") // active | completed | archived | trashed
+  loanType         String    @default("to_others") // to_others | to_self
+  fromBalance      Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  completedAt      DateTime?
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions      Transaction[]
+  expenses          Expense[]
+  salaryAllocations SalaryAllocation[]
+
+  @@index([userId])
+}
+
+model Transaction {
+  id              Int      @id @default(autoincrement())
+  loanId          Int
+  type            String // principal_payment | additional_principal | interest_payment
+  amount          Float
+  transactionDate DateTime @default(now())
+  notes           String?
+  createdAt       DateTime @default(now())
+
+  loan              Loan               @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  salaryAllocations SalaryAllocation[]
+
+  @@index([loanId])
+}
+
+model Expense {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  name            String
+  amount          Float
+  principalAmount Float?
+  date            DateTime @default(now())
+  status          String   @default("active") // active | archived | trashed
+  source          String   @default("manual") // manual | loan
+  loanId          Int?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  loan Loan? @relation(fields: [loanId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([loanId])
+}
+
+model BankBalance {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  bankName  String
+  amount    Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  edits   BankBalanceEdit[]
+
+  @@index([userId])
+}
+
+model BankBalanceEdit {
+  id                     Int      @id @default(autoincrement())
+  bankBalanceId          Int
+  previousName           String
+  previousAmountCentavos Int
+  name                   String
+  amountCentavos         Int
+  editedAt               DateTime @default(now())
+
+  bankBalance BankBalance @relation(fields: [bankBalanceId], references: [id], onDelete: Cascade)
+
+  @@index([bankBalanceId, editedAt])
+}
+
+model SavingsFund {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  name      String
+  code      String
+  color     String
+  goal      Float
+  perMonth  Float
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user        User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  heldAt      FundHeldAtAccount[]
+  entries     FundEntry[]
+  withdrawals FundWithdrawal[]
+
+  @@index([userId])
+}
+
+model FundHeldAtAccount {
+  id     Int     @id @default(autoincrement())
+  fundId Int
+  name   String
+  rate   String?
+
+  fund        SavingsFund      @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  entries     FundEntry[]
+  withdrawals FundWithdrawal[]
+
+  @@unique([fundId, name])
+  @@index([fundId])
+}
+
+model FundEntry {
+  id        Int      @id @default(autoincrement())
+  fundId    Int
+  year      Int
+  month     Int
+  amount    Float
+  heldAtId  Int
+  createdAt DateTime @default(now())
+
+  fund   SavingsFund       @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  heldAt FundHeldAtAccount @relation(fields: [heldAtId], references: [id], onDelete: Cascade)
+
+  @@index([fundId, year, month])
+  @@index([heldAtId])
+}
+
+model FundWithdrawal {
+  id        Int      @id @default(autoincrement())
+  fundId    Int
+  amount    Float
+  heldAtId  Int?
+  note      String?
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  fund   SavingsFund        @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  heldAt FundHeldAtAccount? @relation(fields: [heldAtId], references: [id], onDelete: SetNull)
+
+  @@index([fundId])
+}
+
+// ---------- Salary ----------
+
+model SalaryRecord {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  amount       Float
+  month        DateTime
+  dateReceived DateTime @default(now())
+  frequency    String   @default("monthly") // monthly | bi-monthly
+  salaryType   String   @default("employed") // employed | freelance
+  period       String? // first | second
+  notes        String?
+  status       String   @default("active") // active | archived | trashed
+  createdAt    DateTime @default(now())
+  sssCentavos        Int?
+  philhealthCentavos Int?
+  pagibigCentavos    Int?
+  taxCentavos        Int?
+
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  allocations SalaryAllocation[]
+
+  @@index([userId])
+}
+
+model SalaryAllocation {
+  id                Int      @id @default(autoincrement())
+  salaryRecordId    Int
+  category          String   @default("Savings")
+  customCategory    String?
+  amount            Float
+  paymentMethod     String   @default("Physical") // Physical | Online
+  onlineProvider    String? // GCash | Other Bank
+  destination       String?
+  notes             String?
+  date              DateTime @default(now())
+  createdAt         DateTime @default(now())
+  loanId            Int?
+  loanTransactionId Int?
+
+  salaryRecord    SalaryRecord @relation(fields: [salaryRecordId], references: [id], onDelete: Cascade)
+  loan            Loan?        @relation(fields: [loanId], references: [id], onDelete: SetNull)
+  loanTransaction Transaction? @relation(fields: [loanTransactionId], references: [id], onDelete: SetNull)
+
+  @@index([salaryRecordId])
+  @@index([loanId])
+  @@index([loanTransactionId])
+}
+
+// Ad-hoc expenses logged against a month's combined "Allowance"-category
+// SalaryAllocations. year/month are plain Ints (not a DateTime), mirroring
+// FundEntry -- SalaryRecord.month isn't guaranteed-normalized at the DB
+// level, so bucketing by exact Date equality would be unreliable.
+model AllowanceExpense {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  year           Int
+  month          Int // 1-12
+  name           String
+  amount         Float
+  paymentMethod  String   @default("Physical") // Physical | Online
+  onlineProvider String? // GCash | Other Bank
+  notes          String?
+  date           DateTime @default(now())
+
+  // Set only when this expense pushed the month's spending over its
+  // allowance pool -- explains where the extra money came from.
+  exceededSource String?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, year, month])
+}
+
+model SubscriptionDefault {
+  id                 Int      @id @default(autoincrement())
+  userId             Int
+  name               String
+  amount             Float
+  category           String   @default("subscription") // subscription | electricity | water | gas | internet | insurance | other
+  paymentMethod      String   @default("Physical")
+  subscribedAt       DateTime
+  createdAt          DateTime @default(now())
+  splitForSemiMonthly Boolean @default(false) // selected default splits only for PH Employer semi-monthly pay
+  salaryTypeOverride String? // null = inherit Bills tab default; "both" | "employed" | "freelance" overrides it for this item
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model SavingsGoal {
+  id                 Int      @id @default(autoincrement())
+  userId             Int
+  name               String
+  amount             Float
+  category           String   @default("other") // insurance | hmo | emergency | education | investment | other
+  paymentMethod      String   @default("Physical")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  splitForSemiMonthly Boolean @default(false) // selected default splits only for PH Employer semi-monthly pay
+  salaryTypeOverride String? // null = inherit Savings Goals tab default; "both" | "employed" | "freelance" overrides it for this item
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+ // V2 recurring salary defaults are per-user, unlike the legacy global Setting.
+ // Single-user staging copies may backfill values from Setting during migration.
+model SalaryRecurringConfig {
+  userId                     Int    @id
+  freelanceSalaryType        String @default("both")
+  billsSalaryType            String @default("both")
+  savingsSalaryType          String @default("both")
+  freelanceSss               Float  @default(0)
+  freelancePhilhealth        Float  @default(0)
+  freelancePagibig           Float  @default(0)
+  freelanceTaxType           String @default("8_percent")
+  freelanceTaxAmount         Float  @default(0)
+  freelanceTaxDeclaredSalary Float  @default(0)
+  freelancePaymentMethod     String @default("Physical")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// User-owned V2 tax tracking. Unlike legacy Setting, not global.
+model SalaryFiledYear {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  year      Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, year])
+}
+
+// Durable acknowledgement used for idempotent financial actions.
+model V2MutationReceipt {
+  id        String   @id
+  userId    Int
+  action    String
+  response  String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// ---------- Salary: Budget Tracker ----------
+
+model IncomeSource {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  name      String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  splits     IncomeSplit[]
+  categories BudgetCategory[]
+
+  @@index([userId])
+}
+
+model IncomeSplit {
+  id       Int    @id @default(autoincrement())
+  sourceId Int
+  label    String
+  amount   Float
+
+  source IncomeSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([sourceId])
+}
+
+model BudgetCategory {
+  id               Int    @id @default(autoincrement())
+  sourceId         Int
+  name             String
+  hex              String
+  mode             String @default("percent") // percent | fixed
+  value            Float
+  cutoffSplitCount Int    @default(0)
+
+  source IncomeSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([sourceId])
+}
+
+// ---------- Electricity ----------
+
+model Property {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  name      String
+  strategy  String // MAIN_TENANT_RESIDUAL | SHARED_LOSS_SPLIT
+  status    String   @default("active") // active | archived | trashed
+  createdAt DateTime @default(now())
+
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenants Tenant[]
+  periods BillingPeriod[]
+
+  @@index([userId])
+}
+
+model Tenant {
+  id         Int    @id @default(autoincrement())
+  propertyId Int
+  name       String
+
+  // True for the single tenant who *is* the main meter (MAIN_TENANT_RESIDUAL).
+  // Always false under SHARED_LOSS_SPLIT.
+  isMainMeterHolder Boolean @default(false)
+
+  // Baseline cumulative reading immediately before tracking starts. Null for
+  // a main-meter-holder (no submeter of their own). Stays user-editable after
+  // creation -- see updateTenantStartingReading in actions.ts.
+  startingReading Float?
+
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  property  Property         @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  readings  MeterReading[]
+  billLines TenantBillLine[]
+
+  @@index([propertyId])
+}
+
+// One row per property per month -- mirrors a spreadsheet row / electric company receipt.
+model BillingPeriod {
+  id         Int      @id @default(autoincrement())
+  propertyId Int
+  month      DateTime // normalized to the 1st of the month, UTC
+
+  // Int centavos, NOT Float -- deliberate exception to this app's usual
+  // Float-peso money fields (Loan.principal, Expense.amount, etc.). Needed
+  // for exact reconciliation in the SHARED_LOSS_SPLIT match-check. Do not
+  // "fix" to Float to match surrounding convention.
+  totalBillCentavos Int
+  totalKwh          Float
+
+  paymentMethod  String? // Physical | Online
+  onlineProvider String? // GCash | Other Bank -- only when paymentMethod = "Online"
+  notes          String?
+
+  status String @default("active") // active | archived | trashed
+
+  createdAt DateTime @default(now())
+
+  property  Property         @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  readings  MeterReading[]
+  billLines TenantBillLine[]
+
+  @@unique([propertyId, month])
+  @@index([propertyId])
+}
+
+// Raw input: a tenant's cumulative submeter reading for one period.
+model MeterReading {
+  id              Int   @id @default(autoincrement())
+  billingPeriodId Int
+  tenantId        Int
+  cumulativeKwh   Float
+
+  billingPeriod BillingPeriod @relation(fields: [billingPeriodId], references: [id], onDelete: Cascade)
+  tenant        Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([billingPeriodId, tenantId])
+  @@index([tenantId])
+}
+
+// Computed output: what one tenant owes for one period, frozen at save time.
+model TenantBillLine {
+  id                Int    @id @default(autoincrement())
+  billingPeriodId   Int
+  tenantId          Int
+  kwhUsed           Float
+  lossShareKwh      Float  @default(0)
+  finalBillCentavos Int // same Int-centavos exception as BillingPeriod.totalBillCentavos
+  paymentStatus     String @default("UNPAID") // UNPAID | PAID | PARTIAL
+
+  billingPeriod BillingPeriod @relation(fields: [billingPeriodId], references: [id], onDelete: Cascade)
+  tenant        Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([billingPeriodId, tenantId])
+  @@index([tenantId])
+}

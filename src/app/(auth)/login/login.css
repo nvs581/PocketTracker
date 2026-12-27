@@ -1,0 +1,93 @@
+/* Login uses the approved BuTA V2 typography, depth and accent language. */
+.buta-auth-shell{
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:clamp(20px,4vw,64px);
+  background:radial-gradient(ellipse at 13% 22%,rgba(249,115,22,.16),transparent 36%),
+    radial-gradient(ellipse at 86% 78%,rgba(35,182,176,.10),transparent 39%),
+    #0b1220;
+  color:#f4f6fc;
+}
+.buta-auth-layout{
+  width:min(100%,1050px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,425px);
+  align-items:center;
+  gap:clamp(28px,7vw,90px);
+}
+.buta-auth-intro{min-width:0;display:flex;flex-direction:column;min-height:430px}
+.buta-auth-brand{margin-bottom:auto;display:flex;align-items:center;gap:13px}
+.buta-auth-brand .buta-logo{display:grid;place-items:center;width:44px;height:44px}
+.buta-auth-hero{padding-top:52px}
+.buta-auth-eyebrow{font-size:11px;letter-spacing:.17em;font-weight:750;color:#fb923c}
+.buta-auth-hero h1{
+  margin:12px 0 16px;
+  max-width:520px;
+  font-size:clamp(35px,4.6vw,58px);
+  line-height:1.09;
+  letter-spacing:-.045em;
+  font-weight:790;
+}
+.buta-auth-hero p{max-width:430px;font-size:15px;line-height:1.75;color:#aebbd0}
+.buta-auth-modules{display:flex;gap:8px;flex-wrap:wrap;margin-top:27px}
+.buta-auth-modules span{font-size:11px;padding:8px 11px;color:#cbd5e1;background:#ffffff0c;border:1px solid #ffffff21;border-radius:999px}
+.buta-auth-environment{margin:52px 0 0;color:#8b99b2;font-size:11px;line-height:1.65}
+.buta-auth-login-panel{
+  border:1px solid #ffffff24;
+  background:linear-gradient(160deg,#182336,#111c2c);
+  border-radius:23px;
+  padding:clamp(24px,4vw,39px);
+  box-shadow:0 28px 70px #0006;
+  min-width:0;
+}
+.buta-login-card{width:100%;min-width:0}
+.buta-login-badge{display:inline-flex;gap:9px;align-items:center;color:#fdba74;font-size:11px;font-weight:700;letter-spacing:.1em}
+.buta-login-badge span{width:7px;height:7px;border-radius:50%;background:#f97316;box-shadow:0 0 14px #f9731666}
+.buta-login-card h2{margin:14px 0 9px;font-size:27px;letter-spacing:-.035em;line-height:1.2;font-weight:750;color:#f8fafc}
+.buta-login-description{color:#aab7cb;font-size:13px;line-height:1.7;margin-bottom:26px}
+.buta-login-steps{display:flex;align-items:center;gap:10px;margin:0 0 24px}
+.buta-login-step{display:flex;align-items:center;gap:6px;color:#8091aa;font-size:11px;font-weight:700}
+.buta-login-step.is-current{color:#fdba74}
+.buta-login-step-index{display:grid;place-items:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;font-size:10px}
+.buta-login-step-line{height:1px;width:27px;background:#42506a}
+.buta-login-form{display:grid;gap:13px}
+.buta-login-form label{font-size:12px;font-weight:700;color:#d5deec}
+.buta-login-input{width:100%;min-height:48px;border:1px solid #3b4b64;border-radius:11px;padding:12px 13px;color:#f8fafc;background:#0c1626;font-size:14px}
+.buta-login-input::placeholder{color:#75839b}
+.buta-login-input:focus{outline:2px solid #fd9d50;outline-offset:2px;border-color:#fb923c}
+.buta-login-code{font-size:20px;text-align:center;letter-spacing:.28em;font-variant-numeric:tabular-nums}
+.buta-login-error{border:1px solid #fb718566;border-radius:9px;padding:9px 11px;color:#fecdd3;background:#be123c22;font-size:12px;line-height:1.5}
+.buta-login-primary{
+  margin-top:6px;min-height:48px;width:100%;
+  border:0;border-radius:11px;
+  background:#ea580c;color:white;font-size:13px;font-weight:750;
+  cursor:pointer;
+}
+.buta-login-primary:hover{background:#f97316}
+.buta-login-primary:focus-visible,.buta-login-secondary:focus-visible{outline:2px solid #fdba74;outline-offset:3px}
+.buta-login-primary:disabled{cursor:not-allowed;opacity:.55}
+.buta-login-secondary{min-height:40px;border:0;background:transparent;color:#f9a76d;font-size:12px;cursor:pointer}
+.buta-login-secondary:hover{text-decoration:underline}
+.buta-login-footer{margin-top:22px;padding-top:18px;border-top:1px solid #ffffff20;color:#8291ac;font-size:11px;line-height:1.6}
+@media(max-width:800px){
+  .buta-auth-layout{grid-template-columns:1fr;max-width:465px;gap:23px}
+  .buta-auth-intro{min-height:0}
+  .buta-auth-brand{margin-bottom:0}
+  .buta-auth-hero{padding-top:24px}
+  .buta-auth-hero h1{font-size:33px}
+  .buta-auth-hero p{font-size:13px}
+  .buta-auth-modules{display:none}
+  .buta-auth-environment{margin-top:13px}
+}
+@media(max-width:420px){
+  .buta-auth-shell{padding:15px}
+  .buta-auth-login-panel{padding:21px}
+  .buta-auth-hero h1{font-size:29px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .buta-login-primary{transition:background-color .16s ease}
+}
+
+.buta-login-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;color:#fbbf85;font-size:12px;line-height:1.5}
+.buta-login-timer strong{font-variant-numeric:tabular-nums;font-size:15px;color:#fff;letter-spacing:.04em}
