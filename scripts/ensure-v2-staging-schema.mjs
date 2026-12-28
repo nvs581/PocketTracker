@@ -5,6 +5,7 @@
  * exist in Postgres without reading or modifying any financial records.
  */
 import "dotenv/config";
+import { execSync } from "node:child_process";
 import pg from "pg";
 
 const env = process.env;
@@ -44,6 +45,8 @@ if (!env.VERCEL && !env.VERCEL_ENV) {
 } else if (!env.DATABASE_URL?.trim()) {
   console.log("PocketTracker schema verification: DATABASE_URL not set (running in local browser mode).");
 } else {
+  console.log("PocketTracker: syncing Prisma schema to Postgres...");
+  execSync("npx prisma db push", { stdio: "inherit" });
   await checkPostgresSchema();
 }
 
